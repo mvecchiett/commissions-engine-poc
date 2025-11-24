@@ -1,0 +1,354 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Commissions API",
+    "version": "v1"
+  },
+  "paths": {
+    "/api/commissions/calculate": {
+      "post": {
+        "tags": [
+          "Commissions.Api"
+        ],
+        "operationId": "CalculateCommissions",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommissionCalculationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CommissionResult"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Client": {
+        "type": "object",
+        "properties": {
+          "idClient": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CommissionCalculationRequest": {
+        "type": "object",
+        "properties": {
+          "plan": {
+            "$ref": "#/components/schemas/CommissionPlan"
+          },
+          "transactions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Transaction"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CommissionPeriodRule": {
+        "type": "object",
+        "properties": {
+          "idPeriodRule": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idPlan": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "periodType": {
+            "$ref": "#/components/schemas/PeriodType"
+          },
+          "minCommissionAmount": {
+            "type": "number",
+            "format": "double"
+          },
+          "plan": {
+            "$ref": "#/components/schemas/CommissionPlan"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CommissionPlan": {
+        "type": "object",
+        "properties": {
+          "idPlan": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idClient": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "periodicity": {
+            "$ref": "#/components/schemas/PeriodType"
+          },
+          "validFrom": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "validTo": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "client": {
+            "$ref": "#/components/schemas/Client"
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CommissionRule"
+            },
+            "nullable": true
+          },
+          "periodRules": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CommissionPeriodRule"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CommissionResult": {
+        "type": "object",
+        "properties": {
+          "idResult": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "idTx": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
+          },
+          "idRule": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "idPeriodRule": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "periodStart": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "periodEnd": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "commissionAmount": {
+            "type": "number",
+            "format": "double"
+          },
+          "resultType": {
+            "$ref": "#/components/schemas/ResultType"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "metadata": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CommissionRule": {
+        "type": "object",
+        "properties": {
+          "idRule": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idPlan": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "channel": {
+            "type": "string",
+            "nullable": true
+          },
+          "product": {
+            "type": "string",
+            "nullable": true
+          },
+          "ruleType": {
+            "$ref": "#/components/schemas/RuleType"
+          },
+          "amountFrom": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "amountTo": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "flatAmount": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "percentage": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "priority": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "plan": {
+            "$ref": "#/components/schemas/CommissionPlan"
+          },
+          "tiers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CommissionTier"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CommissionTier": {
+        "type": "object",
+        "properties": {
+          "idTier": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "idRule": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "amountFrom": {
+            "type": "number",
+            "format": "double"
+          },
+          "amountTo": {
+            "type": "number",
+            "format": "double"
+          },
+          "flatAmount": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "percentage": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "rule": {
+            "$ref": "#/components/schemas/CommissionRule"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PeriodType": {
+        "enum": [
+          0,
+          1
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "ResultType": {
+        "enum": [
+          0,
+          1
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "RuleType": {
+        "enum": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "type": "integer",
+        "format": "int32"
+      },
+      "Transaction": {
+        "type": "object",
+        "properties": {
+          "idTx": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "idClient": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "txDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "amount": {
+            "type": "number",
+            "format": "double"
+          },
+          "channel": {
+            "type": "string",
+            "nullable": true
+          },
+          "product": {
+            "type": "string",
+            "nullable": true
+          },
+          "externalRef": {
+            "type": "string",
+            "nullable": true
+          },
+          "client": {
+            "$ref": "#/components/schemas/Client"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

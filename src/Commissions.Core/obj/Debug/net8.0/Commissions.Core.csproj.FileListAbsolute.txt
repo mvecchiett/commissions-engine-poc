@@ -1,0 +1,11 @@
+C:\DesarrolloPOC\CommissionsPoc\src\Commissions.Core\bin\Debug\net8.0\Commissions.Core.deps.json
+C:\DesarrolloPOC\CommissionsPoc\src\Commissions.Core\bin\Debug\net8.0\Commissions.Core.dll
+C:\DesarrolloPOC\CommissionsPoc\src\Commissions.Core\bin\Debug\net8.0\Commissions.Core.pdb
+C:\DesarrolloPOC\CommissionsPoc\src\Commissions.Core\obj\Debug\net8.0\Commissions.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\DesarrolloPOC\CommissionsPoc\src\Commissions.Core\obj\Debug\net8.0\Commissions.Core.AssemblyInfoInputs.cache
+C:\DesarrolloPOC\CommissionsPoc\src\Commissions.Core\obj\Debug\net8.0\Commissions.Core.AssemblyInfo.cs
+C:\DesarrolloPOC\CommissionsPoc\src\Commissions.Core\obj\Debug\net8.0\Commissions.Core.csproj.CoreCompileInputs.cache
+C:\DesarrolloPOC\CommissionsPoc\src\Commissions.Core\obj\Debug\net8.0\Commissions.Core.dll
+C:\DesarrolloPOC\CommissionsPoc\src\Commissions.Core\obj\Debug\net8.0\refint\Commissions.Core.dll
+C:\DesarrolloPOC\CommissionsPoc\src\Commissions.Core\obj\Debug\net8.0\Commissions.Core.pdb
+C:\DesarrolloPOC\CommissionsPoc\src\Commissions.Core\obj\Debug\net8.0\ref\Commissions.Core.dll
